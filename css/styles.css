@@ -273,6 +273,121 @@ input[type="radio"] {
   vertical-align: middle;
 }
 
+/* ---------- Product filter and preorder list ---------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.filter-bar,
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filter-button {
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  background-color: var(--cream);
+  color: var(--green);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button[aria-pressed="true"] {
+  background-color: var(--green);
+  color: var(--cream);
+}
+
+.small-button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Items already on the list look different from ones that are not */
+.small-button.added {
+  background-color: var(--cream);
+  color: var(--green);
+}
+
+.small-button.added:hover {
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+.product-list,
+.order-list {
+  padding: 0;
+  list-style: none;
+}
+
+.product-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+[data-product="signature-loaf"] {
+  margin-top: 1rem;
+}
+
+[data-product="cookie-box"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.order-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 2px solid var(--brown);
+}
+
+.order-list label {
+  flex: 1 1 12rem;
+  font-weight: bold;
+}
+
+.order-list input {
+  width: 5rem;
+}
+
+.order-list:not(:empty) {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Form feedback ---------- */
+
+.error,
+.notice {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-left: 6px solid var(--brown);
+  background-color: var(--wheat);
+  color: var(--brown);
+}
+
+.error {
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+[aria-invalid="true"] {
+  border-width: 4px;
+}
+
 /* ---------- Hours table ---------- */
 
 table {

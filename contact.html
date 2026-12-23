@@ -6,6 +6,8 @@
   <meta name="description" content="Send North Star Bakery a question or preorder request, and find our hours and location.">
   <title>Contact and Preorders | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/preorder.js" defer></script>
+  <script src="js/form.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -33,49 +35,56 @@
         <h2>Inquiry and Preorder Form</h2>
         <p>Fields marked "required" must be filled out.</p>
 
-        <form action="#" method="post">
+        <form id="preorder-form" action="#" method="post">
           <fieldset>
             <legend>Your Information</legend>
             <p>
               <label for="name">Name (required)</label><br>
-              <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+              <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="name-error">
+              <span class="error" id="name-error" hidden></span>
             </p>
             <p>
               <label for="email">Email (required)</label><br>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <span class="error" id="email-error" hidden></span>
             </p>
             <p>
               <label for="phone">Phone, 10 digits with no spaces (optional)</label><br>
-              <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Enter 10 digits with no spaces, such as 5555550142">
+              <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Enter 10 digits with no spaces, such as 5555550142" aria-describedby="phone-error">
+              <span class="error" id="phone-error" hidden></span>
             </p>
           </fieldset>
 
           <fieldset>
             <legend>Request Type (required)</legend>
             <p>
-              <input type="radio" id="type-preorder" name="request-type" value="preorder" required>
+              <input type="radio" id="type-preorder" name="request-type" value="preorder" required aria-describedby="request-type-error">
               <label for="type-preorder">Preorder</label>
             </p>
             <p>
-              <input type="radio" id="type-event" name="request-type" value="event">
+              <input type="radio" id="type-event" name="request-type" value="event" aria-describedby="request-type-error">
               <label for="type-event">Event or large order</label>
             </p>
             <p>
-              <input type="radio" id="type-question" name="request-type" value="question">
+              <input type="radio" id="type-question" name="request-type" value="question" aria-describedby="request-type-error">
               <label for="type-question">General question</label>
             </p>
+            <p><span class="error" id="request-type-error" hidden></span></p>
           </fieldset>
 
           <fieldset>
             <legend>Order Details</legend>
+            <p id="list-notice" class="notice" hidden>We filled in <span id="list-notice-count"></span> from your preorder list. <a href="products.html#my-list">Edit my list</a></p>
             <p>
               <label for="pickup-date">Pickup date (needed for orders, skip for general questions)</label><br>
-              <input type="date" id="pickup-date" name="pickup-date">
+              <input type="date" id="pickup-date" name="pickup-date" aria-describedby="pickup-date-error">
+              <span class="error" id="pickup-date-error" hidden></span>
             </p>
             <p>
               <label for="item-details">Item details or question (required)</label><br>
-              <textarea id="item-details" name="item-details" rows="5" cols="40" minlength="10" maxlength="1000" aria-describedby="item-help" required></textarea><br>
+              <textarea id="item-details" name="item-details" rows="5" cols="40" minlength="10" maxlength="1000" aria-describedby="item-help item-details-error" required></textarea><br>
               <small id="item-help">For orders, include the item, size, flavor, and how many you need.</small>
+              <span class="error" id="item-details-error" hidden></span>
             </p>
             <p>
               <label for="allergy-notes">Allergy notes (optional)</label><br>
@@ -84,6 +93,7 @@
           </fieldset>
 
           <p><button class="button" type="submit">Send My Request</button></p>
+          <p id="form-success" class="notice" tabindex="-1" hidden></p>
         </form>
       </section>
 

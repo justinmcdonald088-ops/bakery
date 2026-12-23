@@ -6,6 +6,7 @@
   <meta name="description" content="Browse breads, pastries, and cakes from North Star Bakery with descriptions and price ranges.">
   <title>Our Products | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/preorder.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,17 +29,24 @@
       <p>Everything here is made in our own kitchen. Prices are ranges because sizes and flavors change with the season. We do not sell online, but you can <a href="contact.html">send a preorder request</a> and pay when you pick up.</p>
     </div>
 
-    <section>
+    <section class="needs-js" hidden>
+      <h2>Find What You Want</h2>
+      <p>Pick a category, then add anything you like to your preorder list. We will remember your list if you leave and come back.</p>
+      <div id="filter-buttons" class="filter-bar" role="group" aria-label="Filter products by category"></div>
+      <p><strong id="list-status" role="status"></strong> <a href="#my-list">View my list</a></p>
+    </section>
+
+    <section data-category="breads">
       <h2>Breads</h2>
       <p class="price">Price range: $5 to $10 per loaf</p>
       <div class="row">
         <div class="card">
           <h3>Everyday Loaves</h3>
           <img src="images/bakery-bread_c.png" alt="Dark seeded loaves and flour dusted sourdough stacked in the bakery display case" width="1200" height="1200">
-          <ul>
-            <li>Country sourdough with a crisp crust and a tangy center</li>
-            <li>Seeded wheat that holds up well for sandwiches</li>
-            <li>Soft white loaf that kids love for toast</li>
+          <ul class="product-list">
+            <li data-product="sourdough">Country sourdough with a crisp crust and a tangy center</li>
+            <li data-product="seeded-wheat">Seeded wheat that holds up well for sandwiches</li>
+            <li data-product="white-loaf">Soft white loaf that kids love for toast</li>
           </ul>
         </div>
         <div class="featured">
@@ -47,29 +55,30 @@
             <img src="images/bakery-signature-loaf_c.png" alt="Round, dark crusted rye loaf dusted with flour and wrapped in a checked kitchen towel" width="1200" height="1200">
             <figcaption>The North Star Signature Loaf is a hearty rye, shaped by hand and baked until the crust is deep brown.</figcaption>
           </figure>
+          <p data-product="signature-loaf"></p>
         </div>
       </div>
     </section>
 
     <div class="row">
-      <section class="card">
+      <section class="card" data-category="pastries">
         <h2>Pastries</h2>
         <p class="price">Price range: $3 to $6 each</p>
-        <ul>
-          <li>Butter croissants, plain or filled with chocolate</li>
-          <li>Cinnamon rolls with vanilla icing</li>
-          <li>Fruit turnovers made with whatever is in season</li>
-          <li>Cookies by the piece or by the dozen</li>
+        <ul class="product-list">
+          <li data-product="croissant">Butter croissants, plain or filled with chocolate</li>
+          <li data-product="cinnamon-roll">Cinnamon rolls with vanilla icing</li>
+          <li data-product="turnover">Fruit turnovers made with whatever is in season</li>
+          <li data-product="cookies">Cookies by the piece or by the dozen</li>
         </ul>
       </section>
 
-      <section class="card">
+      <section class="card" data-category="cakes">
         <h2>Cakes</h2>
         <p class="price">Price range: $28 to $95, based on size and decoration</p>
-        <ul>
-          <li>Six inch celebration cakes for small gatherings</li>
-          <li>Layer cakes in chocolate, vanilla, lemon, or carrot</li>
-          <li>Sheet cakes and cupcake trays for larger events</li>
+        <ul class="product-list">
+          <li data-product="celebration-cake">Six inch celebration cakes for small gatherings</li>
+          <li data-product="layer-cake">Layer cakes in chocolate, vanilla, lemon, or carrot</li>
+          <li data-product="sheet-cake">Sheet cakes and cupcake trays for larger events</li>
         </ul>
         <p>Please give us at least three days of notice for custom cakes.</p>
       </section>
@@ -78,6 +87,16 @@
     <section>
       <h2>Food Allergies</h2>
       <p>Our kitchen uses wheat, milk, eggs, soy, and nuts, so we cannot promise that any item is allergen free. Tell us about any allergies when you order and we will talk through your options.</p>
+    </section>
+
+    <section id="my-list" class="featured needs-js" tabindex="-1" hidden>
+      <h2>My Preorder List</h2>
+      <p id="list-empty">Your list is empty. Use the "Add to My List" buttons to get started.</p>
+      <ul id="list-items" class="order-list"></ul>
+      <div id="list-actions" class="button-row" hidden>
+        <a class="button" href="contact.html">Finish My Preorder</a>
+        <button type="button" id="clear-list" class="button">Clear My List</button>
+      </div>
     </section>
 
     <p><a class="button" href="contact.html">Request a Preorder</a></p>
