@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send North Star Bakery a question or preorder request, and find our hours and location.">
+  <title>Contact and Preorders | North Star Bakery</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a href="index.html"><img src="images/bakery-logo_c.png" alt="North Star Bakery home" width="200" height="171"></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Preorders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div>
+      <h1>Contact Us and Request a Preorder</h1>
+      <p>Planning a party, or just want a loaf set aside? Fill out the form and we will reply to confirm. Your order is not final until you hear from us.</p>
+    </div>
+
+    <div class="row form-row">
+      <section class="wide">
+        <h2>Inquiry and Preorder Form</h2>
+        <p>Fields marked "required" must be filled out.</p>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Your Information</legend>
+            <p>
+              <label for="name">Name (required)</label><br>
+              <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+            </p>
+            <p>
+              <label for="email">Email (required)</label><br>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </p>
+            <p>
+              <label for="phone">Phone, 10 digits with no spaces (optional)</label><br>
+              <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Enter 10 digits with no spaces, such as 5555550142">
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Request Type (required)</legend>
+            <p>
+              <input type="radio" id="type-preorder" name="request-type" value="preorder" required>
+              <label for="type-preorder">Preorder</label>
+            </p>
+            <p>
+              <input type="radio" id="type-event" name="request-type" value="event">
+              <label for="type-event">Event or large order</label>
+            </p>
+            <p>
+              <input type="radio" id="type-question" name="request-type" value="question">
+              <label for="type-question">General question</label>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Order Details</legend>
+            <p>
+              <label for="pickup-date">Pickup date (needed for orders, skip for general questions)</label><br>
+              <input type="date" id="pickup-date" name="pickup-date">
+            </p>
+            <p>
+              <label for="item-details">Item details or question (required)</label><br>
+              <textarea id="item-details" name="item-details" rows="5" cols="40" minlength="10" maxlength="1000" aria-describedby="item-help" required></textarea><br>
+              <small id="item-help">For orders, include the item, size, flavor, and how many you need.</small>
+            </p>
+            <p>
+              <label for="allergy-notes">Allergy notes (optional)</label><br>
+              <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="40" maxlength="500"></textarea>
+            </p>
+          </fieldset>
+
+          <p><button class="button" type="submit">Send My Request</button></p>
+        </form>
+      </section>
+
+      <div>
+        <section>
+          <h2>Our Location</h2>
+          <address>
+            North Star Bakery<br>
+            214 Maple Street
+          </address>
+          <p>We are on the corner across from the park. Street parking is free for 30 minutes, and the bus stop is right out front.</p>
+        </section>
+
+        <section id="hours">
+          <h2>Hours of Operation</h2>
+          <table>
+            <caption>Weekly bakery hours</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monday</th>
+                <td>Closed</td>
+              </tr>
+              <tr>
+                <th scope="row">Tuesday through Friday</th>
+                <td>6:30 AM to 5:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday and Sunday</th>
+                <td>7:00 AM to 3:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>North Star Bakery, 214 Maple Street</p>
+    <p>Call us at <a href="tel:+15555550142">(555) 555-0142</a> or <a href="mailto:hello@northstarbakery.example">email the bakery</a>.</p>
+    <p><small>&copy; 2026 North Star Bakery</small></p>
+  </footer>
+</body>
+</html>
